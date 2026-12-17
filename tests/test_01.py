@@ -54,3 +54,13 @@ def test_product_of_set(num_in):
     nums = {43, 57, 76}
 
     assert day_01.product_of_set(nums) == 186276
+
+
+def test_main(capsys, num_in):
+    day_01.main("../src/advent_of_code_2026/in/input_01-1.txt")
+
+    cr = capsys.readouterr()  # collect out/err
+    stdout_lines = cr.out.split("\n")
+    assert stdout_lines[0].startswith("Three most common product: ")
+    assert stdout_lines[1].startswith("Three least common product: ")
+    assert cr.err == ""  # no `stderr` output

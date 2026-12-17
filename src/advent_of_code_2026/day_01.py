@@ -50,9 +50,9 @@ def product_of_set(numbers: set[int] | list[int]) -> int:
     return product
 
 
-def main() -> None:
+def main(filepath: str = "in/input_01-1.txt") -> None:
     """Run the solution"""
-    with open("in/input_01-1.txt", "r") as f:
+    with open(filepath, "r") as f:
         content = f.read().split()
         ids = [int(i) for i in content]
 
