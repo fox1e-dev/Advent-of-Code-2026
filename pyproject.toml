@@ -18,4 +18,5 @@ build-backend = "uv_build"
 dev = [
     "coverage>=7.18.0",
     "pytest>=9.2.0",
+    "pytest-md>=0.2.0",
 ]
