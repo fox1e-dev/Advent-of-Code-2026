@@ -181,7 +181,3 @@ def main(filepath: str = "in/input_03-1.txt") -> None:
 
     # Part 2
     print("Rotated squares: " + str(count_rotated_tree_squares(tree_map)))
-
-
-if __name__ == "__main__":
-    main()

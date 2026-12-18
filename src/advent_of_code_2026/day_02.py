@@ -87,7 +87,3 @@ def main(filepath: str = "in/input_02-1.txt") -> None:
 
     # Part 2
     print("Distance travelled rearranged: " + str(follow_program(rearrange(program))))
-
-
-if __name__ == "__main__":
-    main()

@@ -60,7 +60,3 @@ def main(filepath: str = "in/input_01-1.txt") -> None:
 
     # Part 2
     print("Three least common product: " + str(product_of_set(least_common(ids, 3))))
-
-
-if __name__ == "__main__":
-    main()
