@@ -7,6 +7,7 @@ from advent_of_code_2026 import day_02
 # roygbv
 
 
+@pytest.mark.dependency(name="increment")
 @pytest.mark.parametrize(
     "last_wp,next_wp,expected",
     [
@@ -23,6 +24,7 @@ def test_increment(next_wp, last_wp, expected):
     assert expected == output
 
 
+@pytest.mark.dependency(name="follow_program", depends=["increment"])
 @pytest.mark.parametrize(
     "program,expected", [("obbvb", 16), ("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)]
 )
@@ -32,6 +34,7 @@ def test_follow_program(program, expected):
     assert expected == output
 
 
+@pytest.mark.dependency(name="rearrange", depends=["increment"])
 @pytest.mark.parametrize(
     "program,expected",
     [
@@ -39,12 +42,13 @@ def test_follow_program(program, expected):
         ("vrvbvg", "rvvvbg"),
     ],
 )
-def test_rearrange_str(program, expected):
+def test_rearrange(program, expected):
     output = day_02.rearrange(program)
 
     assert expected == output
 
 
+@pytest.mark.dependency(name="rearrange_dist", depends=["rearrange", "follow_program"])
 @pytest.mark.parametrize(
     "program,expected",
     [("rybryb", 32), ("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)],
@@ -57,6 +61,7 @@ def test_rearrange_dist(program, expected):
     assert expected == output
 
 
+@pytest.mark.dependency(depends=["rearrange", "follow_program", "rearrange_dist"])
 def test_main(capsys):
     day_02.main("../src/advent_of_code_2026/in/input_02-1.txt")
 

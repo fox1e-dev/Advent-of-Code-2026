@@ -1,5 +1,7 @@
 """Tests for Day 1 of AoC"""
 
+import pytest
+
 from advent_of_code_2026 import day_01
 
 num_in = [
@@ -27,6 +29,7 @@ num_in = [
 ]
 
 
+@pytest.mark.dependency
 def test_three_most_common():
     expected = {43, 57, 76}
 
@@ -35,6 +38,7 @@ def test_three_most_common():
     assert expected == output
 
 
+@pytest.mark.dependency
 def test_three_least_common():
     expected = {45, 55, 78}
 
@@ -43,12 +47,16 @@ def test_three_least_common():
     assert expected == output
 
 
+@pytest.mark.dependency
 def test_product_of_set():
     nums = {43, 57, 76}
 
     assert day_01.product_of_set(nums) == 186276
 
 
+@pytest.mark.dependency(
+    depends=["test_three_most_common", "test_three_least_common", "test_product_of_set"]
+)
 def test_main(capsys):
     day_01.main("../src/advent_of_code_2026/in/input_01-1.txt")
 
