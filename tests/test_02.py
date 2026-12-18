@@ -1,5 +1,7 @@
 """Tests for Day 2 of AoC"""
 
+import os
+
 import pytest
 
 from advent_of_code_2026 import day_02
@@ -63,7 +65,9 @@ def test_rearrange_dist(program, expected):
 
 @pytest.mark.dependency(depends=["rearrange", "follow_program", "rearrange_dist"])
 def test_main(capsys):
-    day_02.main("../src/advent_of_code_2026/in/input_02-1.txt")
+    day_02.main(
+        os.path.dirname(__file__) + "/../src/advent_of_code_2026/in/input_02-1.txt"
+    )
 
     cr = capsys.readouterr()  # collect out/err
     stdout_lines = cr.out.split("\n")

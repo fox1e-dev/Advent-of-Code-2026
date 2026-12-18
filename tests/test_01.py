@@ -1,5 +1,7 @@
 """Tests for Day 1 of AoC"""
 
+import os
+
 import pytest
 
 from advent_of_code_2026 import day_01
@@ -58,7 +60,9 @@ def test_product_of_set():
     depends=["test_three_most_common", "test_three_least_common", "test_product_of_set"]
 )
 def test_main(capsys):
-    day_01.main("../src/advent_of_code_2026/in/input_01-1.txt")
+    day_01.main(
+        os.path.dirname(__file__) + "/../src/advent_of_code_2026/in/input_01-1.txt"
+    )
 
     cr = capsys.readouterr()  # collect out/err
     stdout_lines = cr.out.split("\n")
