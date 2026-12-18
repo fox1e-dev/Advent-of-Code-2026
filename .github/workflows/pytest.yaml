@@ -1,6 +1,6 @@
 name: pytest
 
-on: [push]
+on: [ push ]
 
 jobs:
   pytest:
@@ -41,7 +41,7 @@ jobs:
           emoji: false
           click-to-expand: true
           report-title: "Test Report"
-          custom-pytest: "cd tests && uv run pytest"
+          custom-pytest: "uv run pytest"
 
       - name: Minimize uv cache
         run: uv cache prune --ci
