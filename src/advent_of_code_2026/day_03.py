@@ -44,6 +44,7 @@ def detect_tree(item: str) -> bool:
         return False
 
 
+# Part 1
 def count_tree_squares(tree_map: list[list[bool]]) -> int:
     """Count tree squares in map
 
@@ -72,6 +73,7 @@ def count_tree_squares(tree_map: list[list[bool]]) -> int:
     return squares
 
 
+# Part 2
 def get_whole_square(
     coords_1: tuple[int, int], coords_2: tuple[int, int]
 ) -> Square | None:
@@ -105,7 +107,7 @@ def count_rotated_tree_squares(tree_map: list[list[bool]]) -> int:
     """Count tree squares in map, including rotated ones
 
     Args:
-        tree_map: forest map in the form of a list of strings
+        tree_map: forest map in the form of a list of lists of bools
 
     Returns:
         int: number of tree squares in the map
@@ -130,43 +132,79 @@ def count_rotated_tree_squares(tree_map: list[list[bool]]) -> int:
                         if second_item:
                             point_b = (x2, y2)
 
-                            # technically yes, but not what we are looking for
-                            assert point_a != point_b
-
-                            square = get_whole_square(point_a, point_b)
-
-                            # check Square was returned correctly
-                            if square is None:
-                                continue
-
-                            # Check y of next point is either same or higher (lower on map)
-                            if (
-                                min([square.point_c[1], square.point_d[1]])
-                                < square.point_b[1]
-                            ):
-                                continue
-
-                            # Check the next point was not already processed
-                            if (
-                                min([square.point_c[1], square.point_d[1]])
-                                <= square.point_b[1]
-                            ) and (
-                                min([square.point_c[0], square.point_d[0]])
-                                < square.point_b[0]
-                            ):
-                                continue
-
-                            # when the index is out of range there can be no trees, thus no squares
-                            if (
-                                max([int(i[0]) for i in square]) >= len(line)
-                                or max([int(i[1]) for i in square]) >= len(tree_map)
-                            ):  # len() returns number of elements, which is higher than max index
-                                continue
-
-                            if all(tree_map[i[1]][i[0]] for i in square):
-                                squares += 1
+                            squares = rotated_squares_increment(
+                                point_a, point_b, squares, tree_map
+                            )
 
     return squares
+
+
+def rotated_squares_increment(
+    point_a: tuple[int, int],
+    point_b: tuple[int, int],
+    squares: int,
+    tree_map: list[list[bool]],
+) -> int:
+    """Rotated square counter increment logic
+
+    Args:
+        point_a: first point in square
+        point_b: second point in square
+        squares: current square counter value
+        tree_map: forest map in the form of a list of lists of bools
+
+    Returns:
+        int: new square counter value
+    """
+    # technically yes, but not what we are looking for
+    assert point_a != point_b
+
+    square = get_whole_square(point_a, point_b)
+
+    if rotated_square_increment_checks(square, tree_map) and all(
+        tree_map[i[1]][i[0]] for i in square
+    ):
+        squares += 1
+
+    return squares
+
+
+def rotated_square_increment_checks(
+    square: Square | None, tree_map: list[list[bool]]
+) -> bool:
+    """Checks for rotated square increment
+
+    Args:
+        square (Square | None): found quare
+        tree_map (list[list[bool]]): forest map in the form of a list of lists of bools
+
+    Returns:
+        bool: checks passed
+
+    """
+    # check Square was returned correctly
+    if square is None:
+        return False
+
+    # Check y of next point is either same or higher (lower on map)
+    if min([square.point_c[1], square.point_d[1]]) < square.point_b[1]:
+        return False
+
+    # Check the next point was not already processed
+    if (min([square.point_c[1], square.point_d[1]]) <= square.point_b[1]) and (
+        min([square.point_c[0], square.point_d[0]]) < square.point_b[0]
+    ):
+        return False
+
+    # when the index is out of range there can be no trees, thus no squares
+    if max([int(i[0]) for i in square]) >= len(tree_map[square.point_a[1]]) or max(  # noqa: SIM103
+        [int(i[1]) for i in square]
+    ) >= len(
+        tree_map
+    ):  # len() returns number of elements, which is higher than max index
+        return False
+
+    return True
 
 
 def main(filepath: str = "in/input_03-1.txt") -> None:

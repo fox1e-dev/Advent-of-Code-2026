@@ -148,7 +148,167 @@ class TestPart2:
         assert output == expected
 
     @pytest.mark.dependency(
-        name="count_rotated_tree_squares", depends=["get_whole_square", "detect_tree"]
+        name="rotated_squares_increment", depends=["get_whole_square", "detect_tree"]
+    )
+    @pytest.mark.parametrize(
+        "point_a, point_b, squares, lines, expected",
+        [
+            (
+                (0, 0),
+                (4, 0),
+                0,
+                [
+                    "#...#",
+                    ".....",
+                    ".....",
+                    ".....",
+                    "#...#",
+                ],
+                1,
+            ),
+            (
+                (1, 0),
+                (4, 1),
+                0,
+                [
+                    ".#...",
+                    "....#",
+                    ".....",
+                    "#....",
+                    "...#.",
+                ],
+                1,
+            ),
+            (
+                (2, 0),
+                (0, 2),
+                0,
+                [
+                    "..#..",
+                    ".....",
+                    "#...#",
+                    ".....",
+                    "..#..",
+                ],
+                1,
+            ),
+            (
+                (4, 0),
+                (0, 2),
+                0,
+                [
+                    "....#..",
+                    ".......",
+                    "#......",
+                    ".......",
+                    "......#",
+                    ".......",
+                    "..#....",
+                ],
+                1,
+            ),
+            (
+                (4, 0),
+                (6, 4),
+                1,
+                [
+                    "....#..",
+                    ".......",
+                    "#......",
+                    ".......",
+                    "......#",
+                    ".......",
+                    "..#....",
+                ],
+                1,
+            ),
+            (
+                (4, 0),
+                (0, 4),
+                1,
+                [
+                    "....#..",
+                    ".......",
+                    "#......",
+                    ".......",
+                    "......#",
+                    ".......",
+                    "..#....",
+                ],
+                1,
+            ),
+            (
+                (0, 0),
+                (3, 0),
+                5,
+                [
+                    "#..#..#",
+                    ".......",
+                    ".......",
+                    "#..#..#",
+                    ".......",
+                    ".......",
+                    "#..#..#",
+                ],
+                6,
+            ),
+            # (
+            #     (3, 3),
+            #     (0, 4),
+            #     5,
+            #     [
+            #         "..#....",
+            #         "....#..",
+            #         ".#....#",
+            #         "...#...",
+            #         "#....#.",
+            #         "..#....",
+            #         "....#..",
+            #     ],
+            #     6,
+            # ),
+            (
+                (3, 0),
+                (2, 1),
+                2,
+                [
+                    "#.###",
+                    ".##.#",
+                    "##.##",
+                    ".#.#.",
+                    ".##.#",
+                ],
+                3,
+            ),
+            (
+                (0, 0),
+                (1, 0),
+                122,
+                [
+                    "#######",
+                    "#######",
+                    "#######",
+                    "#######",
+                    "#######",
+                    "#######",
+                    "#######",
+                ],
+                123,
+            ),
+        ],
+    )
+    def test_rotated_squares_increment(
+        self, point_a, point_b, squares, lines, expected
+    ):
+        tree_map = [list(map(day_03.detect_tree, line.strip())) for line in lines]
+
+        output = day_03.rotated_squares_increment(point_a, point_b, squares, tree_map)
+
+        assert output == expected
+
+    @pytest.mark.dependency(
+        name="count_rotated_tree_squares",
+        depends=["detect_tree", "rotated_squares_increment"],
     )
     @pytest.mark.parametrize(
         "lines, expected",
